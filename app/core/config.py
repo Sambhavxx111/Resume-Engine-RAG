@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     embedding_model_name: str = "BAAI/bge-small-en-v1.5"
     embedding_batch_size: int = 16
     enable_semantic_embeddings: bool = False
+    enable_bm25: bool = False
 
     qdrant_url: str = "http://localhost:6333"
     qdrant_api_key: str | None = None

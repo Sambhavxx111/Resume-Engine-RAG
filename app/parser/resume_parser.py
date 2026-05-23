@@ -1,9 +1,8 @@
 import logging
 import re
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
-
-import spacy
 
 from app.parser.formatter_checker import check_formatting
 from app.parser.pdf_parser import extract_pdf_text
@@ -14,15 +13,15 @@ from app.utils.text_cleaner import clean_text
 logger = logging.getLogger(__name__)
 
 
+@lru_cache
 def _load_spacy():
+    import spacy
+
     try:
         return spacy.load("en_core_web_sm")
     except OSError:
         logger.warning("spaCy model en_core_web_sm is not installed; using blank English pipeline.")
         return spacy.blank("en")
-
-
-NLP = _load_spacy()
 
 
 def _pyresparser_parse(path: Path) -> dict[str, Any]:
@@ -46,7 +45,7 @@ def _candidate_name(text: str) -> str | None:
     for line in first_lines:
         if not re.search(r"@|\d|resume|curriculum|linkedin|github", line, re.I) and 2 <= len(line.split()) <= 4:
             return line
-    doc = NLP("\n".join(first_lines))
+    doc = _load_spacy()("\n".join(first_lines))
     for ent in getattr(doc, "ents", []):
         if ent.label_ == "PERSON":
             return ent.text

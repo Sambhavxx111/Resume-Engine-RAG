@@ -1,9 +1,6 @@
 import logging
 from functools import lru_cache
 
-import numpy as np
-from sentence_transformers import SentenceTransformer
-
 from app.core.config import get_settings
 
 logger = logging.getLogger(__name__)
@@ -11,11 +8,15 @@ logger = logging.getLogger(__name__)
 
 class EmbeddingModel:
     def __init__(self, model_name: str | None = None) -> None:
+        from sentence_transformers import SentenceTransformer
+
         settings = get_settings()
         self.model_name = model_name or settings.embedding_model_name
         self.model = SentenceTransformer(self.model_name)
 
     def embed(self, texts: list[str]) -> list[list[float]]:
+        import numpy as np
+
         if not texts:
             return []
         vectors = self.model.encode(
@@ -34,4 +35,3 @@ class EmbeddingModel:
 def get_embedding_model() -> EmbeddingModel:
     logger.info("Loading embedding model %s", get_settings().embedding_model_name)
     return EmbeddingModel()
-

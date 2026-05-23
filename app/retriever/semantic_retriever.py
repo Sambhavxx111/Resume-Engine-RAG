@@ -1,11 +1,11 @@
-import numpy as np
-from sklearn.metrics.pairwise import cosine_similarity
-
 from app.embeddings.embedding_model import get_embedding_model
 from app.retriever.keyword_matcher import bm25_rank
 
 
 def semantic_rank(query: str, documents: list[dict], limit: int = 8) -> list[dict]:
+    import numpy as np
+    from sklearn.metrics.pairwise import cosine_similarity
+
     if not documents:
         return []
     try:

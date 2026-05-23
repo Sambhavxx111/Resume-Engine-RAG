@@ -115,6 +115,7 @@ Key values:
 
 - `OLLAMA_MODEL`: `phi3` by default. Set to `qwen2.5:3b` if preferred.
 - `EMBEDDING_MODEL_NAME`: `BAAI/bge-small-en-v1.5`.
+- `ENABLE_SEMANTIC_EMBEDDINGS`: set to `false` on 512 MB hosts; use `true` on larger instances for full semantic scoring.
 - `QDRANT_URL`: Qdrant endpoint.
 - `POSTGRES_DSN`: async SQLAlchemy PostgreSQL DSN.
 
@@ -130,4 +131,3 @@ Key values:
 ```bash
 pytest
 ```
-

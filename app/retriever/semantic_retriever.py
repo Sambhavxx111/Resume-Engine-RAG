@@ -1,14 +1,20 @@
 from app.embeddings.embedding_model import get_embedding_model
+from app.core.config import get_settings
 from app.retriever.keyword_matcher import bm25_rank
 
 
 def semantic_rank(query: str, documents: list[dict], limit: int = 8) -> list[dict]:
-    import numpy as np
-    from sklearn.metrics.pairwise import cosine_similarity
-
     if not documents:
         return []
+    if not get_settings().enable_semantic_embeddings:
+        return [
+            {**doc, "semantic_score": float(doc.get("keyword_score", 0.0))}
+            for doc in bm25_rank(query, documents, limit=limit)
+        ]
     try:
+        import numpy as np
+        from sklearn.metrics.pairwise import cosine_similarity
+
         model = get_embedding_model()
         vectors = model.embed([doc["text"] for doc in documents])
         query_vector = model.embed_one(query)

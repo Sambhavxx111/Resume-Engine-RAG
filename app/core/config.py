@@ -20,6 +20,7 @@ class Settings(BaseSettings):
 
     embedding_model_name: str = "BAAI/bge-small-en-v1.5"
     embedding_batch_size: int = 16
+    enable_semantic_embeddings: bool = True
 
     qdrant_url: str = "http://localhost:6333"
     qdrant_api_key: str | None = None
@@ -41,4 +42,3 @@ def get_settings() -> Settings:
     settings = Settings()
     settings.upload_dir.mkdir(parents=True, exist_ok=True)
     return settings
-
